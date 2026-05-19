@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cutie Pie 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family: Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ecf,#ff6fa5);
+overflow-x:hidden;
+color:white;
+}
+
+/* HEARTS */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+overflow:hidden;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+color:#ff2e63;
+animation:float 8s linear infinite;
+font-size:20px;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* PAGES */
+
+.page{
+display:none;
+min-height:100vh;
+padding:40px 20px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+/* BUTTONS */
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.yesBtn{
+background:#ff2e63;
+color:white;
+}
+
+.noBtn{
+background:white;
+color:#ff2e63;
+position:absolute;
+}
+
+.bubbleBtn{
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(10px);
+color:white;
+border:1px solid rgba(255,255,255,0.3);
+}
+
+/* CARDS */
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:25px;
+margin:20px auto;
+max-width:900px;
+backdrop-filter:blur(10px);
+}
+
+/* PHOTO */
+
+.photo{
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+margin:10px;
+border:3px solid white;
+}
+
+/* COLLAGE */
+
+.collage{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+/* TEXT */
+
+.text{
+margin-top:15px;
+line-height:1.8;
+font-size:17px;
+}
+
+/* BACK BUTTON */
+
+.backBtn{
+position:fixed;
+top:20px;
+left:20px;
+background:white;
+color:#ff2e63;
+z-index:1000;
+}
+
+/* BG IMAGE SECTION */
+
+.bgSection{
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.bgSection::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(5px);
+}
+
+.bgContent{
+position:relative;
+z-index:2;
+}
+
+/* MENU */
+
+.menu{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:40px;
+}
+
+.menu button{
+width:260px;
+padding:20px;
+font-size:18px;
+}
+
+/* ENVELOPE */
+
+.envelope{
+font-size:80px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- HOME -->
+
+<div class="page active" id="home">
+
+<h1 style="font-size:50px;">Hey My cutie pie ❤️</h1>
+
+<br><br>
+
+<p style="font-size:22px;"> <justify>
+I just want to remind you how much I love you more than words, more than moments, and more than I could ever fully explain. You mean so much to me, and I’m really grateful for you being in my life. I wanna ask you something 🥺💖</justify>
+</p>
+
+<br>
+
+<h2>Do you love me? </h2> <br>
+<h3> (I bet you can't say No. Just try 😏)
+
+<br><br>
+
+<button class="yesBtn" onclick="openPage('yesPage')">Yes 💖</button>
+<button class="noBtn" id="noBtn">No 💔</button>
+
+</div>
+
+<!-- YES PAGE -->
+<div class="page" id="yesPage">
+
+<h1>Yay I knew it 🥰💖</h1>
+
+<br>
+
+<h2>Let's gooooooooooooo </h2>
+
+<br><br>
+<h1>Hey babe, this is for you. just open it</h1>
+<h3>(A little reminder for you)<h3>
+
+<div class="envelope" onclick="openPage('letterPage')">
+💌
+</div>
+
+</div>
+
+<!-- LETTER PAGE -->
+
+<div class="page bgSection" id="letterPage"
+style="background-image:url('PHOTO1.jpg');">
+
+<div class="bgContent">
+
+<button class="backBtn" onclick="openPage('yesPage')">⬅ Back</button>
+
+<br><br>
+
+<h1>Here you go 💌</h1>
+
+<br><br>
+
+<div class="card">
+
+<p class="text">
+Hey my little romeo 💋, <br>
+I just want to remind you how much I love you. You are the best boyfriend ever.. I don’t know how you became such an important part of my life, but now every small moment feels better just because you’re in it. You make my world softer and my heart calmer. With you, love doesn’t feel complicated. It feels safe, warm, and real. And I just want you to know I’m really grateful that you are mine. I love you so much baby 🥹❤️
+
+<br><br>
+
+From your love
+</p>
+
+</div>
+
+<br>
+
+<button class="bubbleBtn" onclick="openPage('menuPage')">Next 💖</button>
+
+</div>
+</div>
+
+<!-- MENU -->
+
+<div class="page" id="menuPage">
+
+<button class="backBtn" onclick="openPage('letterPage')">⬅ Back</button>
+
+<h1>More specials for you 🤭💖</h1>
+
+<div class="menu">
+
+<button class="bubbleBtn" onclick="openPage('reasonsPage')">
+Reasons why I love you 💖
+</button>
+
+<button class="bubbleBtn" onclick="openPage('memoriesPage')">
+Memories of us 📸
+</button>
+
+<button class="bubbleBtn" onclick="openPage('specialPage')">
+Special message for you 💌
+</button>
+
+<button class="bubbleBtn" onclick="openPage('sorryPage')">
+Apologising 🥺
+</button>
+
+</div>
+
+</div>
+
+<!-- REASONS -->
+
+<div class="page bgSection" id="reasonsPage"
+style="background-image:url('NOSES.jpg');">
+
+<div class="bgContent">
+
+<button class="backBtn" onclick="openPage('menuPage')">⬅ Back</button>
+
+<h1>Reasons why I love you 💖</h1>
+
+<div class="card">
+
+<p class="text">
+
+I love you because you make me feel safe ❤️
+
+<br><br>
+
+I love you because you understand me even when I don’t explain everything ❤️
+
+<br><br>
+
+I love you because you stay real, honest, and caring with me ❤️
+
+<br><br>
+
+I love you because you make me smile even on my worst days ❤️
+
+<br><br>
+
+I love you because you feel like home, no matter where I am ❤️
+
+<br><br>
+
+I love you because you accept me with all my moods and flaws ❤️
+
+<br><br>
+
+I love you because talking to you is the best part of my day ❤️
+
+<br><br>
+
+I love you because you support me and believes in me ❤️
+
+<br><br>
+
+I love you because you make ordinary moments feel special ❤️
+
+<br><br>
+
+I love you because my heart feels peaceful when you around ❤️
+<br><br>
+& 1000x100000x100000 reasons 🤭
+
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- MEMORIES -->
+
+<div class="page bgSection" id="memoriesPage"
+style="background-image:url('HOLDING_HANDS.jpg');">
+
+<div class="bgContent">
+
+<button class="backBtn" onclick="openPage('menuPage')">⬅ Back</button>
+
+<h1>Some Memories Of Us 📸</h1>
+
+<!-- 25 SEP -->
+
+<div class="card">
+
+<h2>25th of September 💖</h2>
+
+<div class="collage">
+
+<img src="test.jpeg.jpeg" class="photo">
+<img src="2.jpeg.jpeg" class="photo">
+<img src="3.jpeg.jpeg" class="photo">
+
+</div>
+
+<p class="text">
+When you kiss my forehead, I feel like the luckiest girl in the whole world. In that little moment, everything feels calm, safe, and right. I forget all my worries and just feel this warm peace inside me, like nothing can go wrong as long as you are with me.
+
+You make me feel so protected, so loved, and so special without even trying. Being around you feels like home, and my heart always feels safe with you. You are truly the best hubby ever, and I’m so grateful to have you in my life 🥹❤️
+</p>
+
+</div>
+
+<!-- 26 OCT -->
+
+<div class="card">
+
+<h2>26th of October 🤍</h2>
+
+<img src="4.jpeg.jpeg" class="photo">
+<img src="church.jpeg.jpeg" class="photo">
+
+<p class="text">
+This is the picture from the day we went to Thewatta Basilica Church for the first time . It’s such a sweet and precious memory for me. I really love this photo so much. it captures such an adorable and pure moment between us 🤍!
+</p>
+
+</div>
+
+<!-- 30 OCT -->
+
+<div class="card">
+
+<h2>11th of September 🤍 </h2>
+
+<img src="caravan1.jpeg.jpeg" class="photo">
+<img src="caravan.jpeg.jpeg" class="photo">
+
+<p class="text">
+When you kissed my hand, it wasn’t just a simple gesture… it felt like you were showing me a kind of love I didn’t even know I needed 👩‍❤️‍💋‍👨
+</p>
+
+</div>
+
+
+<!-- 28 FEB -->
+
+<div class="card">
+
+<h2>28th of February 🥹</h2>
+
+<img src="5.jpeg.jpeg" class="photo">
+<img src="beach.jpeg.jpeg" class="photo">
+
+<p class="text">
+In that moment when you put your head on my shoulder, my heart just melted 🥹❤️. I felt like you are my cute little baby. You look so cute here.
+</p>
+
+<img src="6.jpeg.jpeg" class="photo">
+
+<p class="text">
+You made a bracelet with my eyes on it, and you wear it everywhere you go. Knowing a piece of me is always with you makes my heart so soft. It’s not just a bracelet it’s love you carry with you every day 😚💋
+</p>
+
+</div>
+
+<!-- 07 MARCH -->
+
+<div class="card">
+
+<h2>07th of March 🌿</h2>
+
+<div class="collage">
+
+<img src="7.jpeg.jpeg" class="photo">
+<img src="8.jpeg.jpeg" class="photo">
+<img src="9.jpeg.jpeg" class="photo">
+<img src="10.jpeg.jpeg" class="photo">
+<img src="11.jpeg.jpeg" class="photo">
+
+</div>
+
+<p class="text">
+We went to Diyasaru Wetland Park that day, and it became such a memorable moment for me. We held hands and walked together while talking, laughing, smiling, and sharing our feelings.
+
+In that moment, everything felt so natural and beautiful, like time was just ours. When I hold your hand and walk beside you, I feel like I can go anywhere with you. I don’t feel tired at all. I just feel happy and at peace with you 🥹❤️
+</p>
+
+</div>
+
+<!-- 17 MARCH -->
+
+<div class="card">
+
+<h2>17th of March 📸</h2>
+
+<div class="collage">
+
+<img src="12.jpeg.jpeg" class="photo">
+<img src="13.jpeg.jpeg" class="photo">
+<img src="14.jpeg.jpeg" class="photo">
+
+</div>
+
+<p class="text">
+Awww, this is my sweetest memory 🥹❤️. Just looking at these photos makes my heart so happy because every moment feels so cute and special. The photobooth moment was so funny and sweet at the same time 🤭📸
+</p>
+
+</div>
+
+<!-- 28 MARCH -->
+
+<div class="card">
+
+<h2>28th of March 🐵</h2>
+
+<img src="15.jpeg.jpeg" class="photo">
+
+<p class="text">
+at dehiwala zoo with my little monkey 🙈💛. We look so cute together nah?
+</p>
+
+</div>
+
+<!-- 4 APRIL -->
+
+<div class="card">
+
+<h2>4th of April 💐</h2>
+
+<div class="collage">
+
+<img src="nose.jpeg.jpeg" class="photo">
+<img src="17.jpeg.jpeg" class="photo">
+<img src="18.jpeg.jpeg" class="photo">
+
+</div>
+
+<p class="text">
+Uhhh 🤭🫶 another cute moment! We look like little piggies 🐽 and it makes me smile every time I see it.
+
+In this world, my favorite thing is flowers, and you brought me flowers that day 🥹💐. It made me so happy and my heart felt so full. Thank you for loving me in such a sweet way and for giving me my favorite things without even asking. You always know how to make me feel special ❤️
+</p>
+
+</div>
+
+
+<!-- 25 APRIL -->
+
+<div class="card">
+
+<h2>25th of April 👀</h2>
+
+<img src="24.jpeg.jpeg" class="photo">
+
+<p class="text">
+The way you look at me 😭🫶 I don’t even have the words to explain what I feel. The way you look at me makes me feel so seen, so loved, and so safe. It’s soft, warm, and full of feelings I can’t even put into words. yeah that's true EYES DON'T LIE 🥹❤️
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>2nd of May 🤍 </h2>
+
+<img src="planet.jpeg.jpeg" class="photo">
+<p class="text">
+We went to the planetarium, but all I could really focus on was you beside me while the universe lit up above us ✨ Love you so much mmmmmwahh 
+</p>
+
+<img src="bike2.jpeg.jpeg" class="photo">
+<img src="bike.jpeg.jpeg" class="photo">
+<img src="harry.jpeg.jpeg" class="photo">
+
+<p class="text">
+Our first bike ride together felt like freedom, laughter, and a little bit of magic all mixed into one perfect day… especially with pizza after 😋🍕</p>
+
+</div>
+
+<div class="card">
+
+<h2>30th of October ❤️</h2>
+
+<img src="50.jpeg.jpeg" class="photo">
+<img src="51.jpeg.jpeg" class="photo">
+<img src="52.jpeg.jpeg" class="photo">
+
+
+<p class="text">
+At the end of ICT class, you sang for me in front of everyone. We danced, we laughed, and I realized how special it feels to just be happy with you. That’s a very memorable moment I will always keep in my heart 😚❤️</p>
+
+</div>
+
+<div class="card">
+
+<h2>12th of October ❤️</h2>
+
+<img src="r1.jpeg.jpeg" class="photo">
+<img src="r2.jpeg.jpeg" class="photo">
+<img src="r3.jpeg.jpeg" class="photo">
+
+<p class="text">
+Every time I laugh with you, it feels like all my worries disappear for a while and everything in life suddenly becomes easier and lighter. All my stress, worries, and overthinking just fade away, leaving only peace and happiness with you 🥺💘
+</div>
+
+<!-- 11 APRIL -->
+
+<div class="card">
+
+<h2>11th of April 🩵</h2>
+
+<div class="collage">
+
+<img src="19.jpeg.jpeg" class="photo">
+<img src="port.jpeg.jpeg" class="photo">
+<img src="port2.jpeg.jpeg" class="photo">
+</div>
+
+<p class="text">
+Those are so adorable 😭🩵. They are my favorite pictures of us ever. Every time I look at them, my heart just melts because they hold so many sweet and happy memories of us together.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2> 2nd of October 💪 </h2>
+
+<div class="collage">
+
+<img src="60.jpeg.jpeg" class="photo">
+<img src="61.jpeg.jpeg" class="photo">
+<img src="62.jpeg.jpeg" class="photo">
+</div>
+
+<p class="text">
+Another cute moment with you that made my heart feel warm in a way I can’t explain, like love quietly showing itself in the simplest way. By the way Im strong 😏💪</p>
+
+</div>
+
+
+
+</div>
+</div>
+
+<!-- SPECIAL -->
+
+<div class="page" id="specialPage">
+
+<button class="backBtn" onclick="openPage('menuPage')">⬅ Back</button>
+
+<h1>Special Message 💌</h1>
+
+<div class="card">
+
+<p class="text">
+<img src="smile.jpeg.jpeg" style="width:100%; height:auto;">
+
+
+My baby, Thank you for everything you do for me, even the small things that you may not realize mean so much to me 🥹❤️. Thank you for your love, your care, your time, and the way you always make me feel special without even trying.
+
+Thank you for being patient with me, for understanding me, and for always staying by my side no matter what. I feel so lucky to have you in my life, and I never take your love for granted.
+
+You make my world softer, my heart calmer, and my days brighter just by being you. I truly appreciate you more than words can explain, and I’m so grateful for every moment we share together 💋❤️
+</p>
+
+</div>
+
+</div>
+
+<!-- SORRY -->
+
+<div class="page" id="sorryPage">
+
+<button class="backBtn" onclick="openPage('menuPage')">⬅ Back</button>
+
+<h1>Apologising 🥺</h1>
+
+<div class="card">
+
+<p class="text">
+I want to apologize for my faults, my anger, and my mistakes. I know there are times I don’t react the right way or I let my emotions take over, and I’m really sorry for that. You never deserve to be hurt by my words or actions.
+
+I’m still learning how to be better, not just for myself but for us. Please know that I never intend to hurt you. I care about you more than I can explain.
+
+Thank you for your patience with me, for understanding me even when I make mistakes, and for still being here with me. I’ll try my best to do better and love you in a healthier and kinder way every day 🥺❤️
+</p>
+
+</div>
+
+<br>
+
+<button class="bubbleBtn" onclick="openPage('finalPage')">
+Next 💖
+</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="page" id="finalPage">
+
+<h1>Thank you for everything 💖</h1>
+
+<div class="card">
+
+<p class="text">
+I love you so much, baby. Please don’t leave me. I want you to stay with me until my last breath, through every happy moment and every hard day. I love you more than the sky, more than words can ever explain 🥹❤️💍
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* HEARTS */
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=Math.random()*25+15+"px";
+
+heart.style.animationDuration=Math.random()*5+5+"s";
+
+document.getElementById("hearts").appendChild(heart);
+
+}
+
+/* OPEN PAGE */
+
+function openPage(pageId){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(pageId).classList.add("active");
+
+window.scrollTo(0,0);
+
+}
+
+/* NO BUTTON */
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*80;
+const y=Math.random()*80;
+
+noBtn.style.left=x+"vw";
+noBtn.style.top=y+"vh";
+
+});
+
+</script>
+
+</body>
+</html>
